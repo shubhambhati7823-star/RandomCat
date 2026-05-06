@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Cat</title>
+    <style>
+        *{
+            box-sizing: border-box;
+            background-color: #000;
+            color: #fff;
+        }
+        .img{
+            border: 2px solid black;
+            border-radius: 50%;
+            height: 500px;
+            width: 500px;
+            margin: 50px;
+            margin-top: 0px;
+            margin-left: 600px;
+            border: none;
+        }
+        .hThree{
+            margin: 50px;
+            margin-top: 0px;
+            margin-left: 700px;
+            font-size: 100px;
+
+        }
+    </style>
+</head>
+<body>
+    
+    <script> 
+        try{
+            const apiFetch = async () =>{
+                const jsonData=await fetch("https://api.freeapi.app/api/v1/public/cats/cat/random")
+                console.log(jsonData);
+                const response=await jsonData.json()
+                console.log(response);
+                const img=document.createElement("img")
+                img.classList.add("img")
+                img.src=response.data.image
+                img.alt='A random cat photo'
+                document.body.appendChild(img)
+                const h3=document.createElement("h3")
+                h3.innerText=response.data.name
+                document.body.appendChild(h3)
+                h3.classList.add("hThree")
+
+             
+        }
+        apiFetch()
+        }catch{
+
+        }
+
+    </script>
+</body>
+</html>
